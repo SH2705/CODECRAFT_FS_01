@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Welcome to Code Craft</h2>
+    <p>This is a protected page.</p>
+    <button onclick="getProtected()">Get Protected Data</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    async function getProtected() {
+      const token = localStorage.getItem('token');
+      const res = await fetch("http://localhost:5000/api/protected", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await res.json();
+      alert(data.message || "No data");
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
